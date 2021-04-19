@@ -10,8 +10,8 @@
 %global _lto_cflags %nil
 
 Name: libtracefs
-Version: 1.0.2
-Release: 2%{?dist}
+Version: 1.1.1
+Release: 1%{?dist}
 License: LGPLv2+ and GPLv2+
 Summary: Library for access kernel tracefs
 
@@ -25,7 +25,7 @@ URL: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/
 Source0: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/libtracefs-%{version}.tar.gz
 BuildRequires:  gcc
 BuildRequires:  make
-BuildRequires:  pkgconfig(libtraceevent)
+BuildRequires:  pkgconfig(libtraceevent) >= 1.2
 # The libtracefs is meant to be used by perf, trace-cmd etc. in the future, before it's ready in perf, let's add a conflict
 Conflicts: trace-cmd < 2.9.1-6
 
@@ -54,7 +54,7 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %license LICENSES/LGPL-2.1
 %license LICENSES/GPL-2.0
 %{_libdir}/%{name}.so.1
-%{_libdir}/%{name}.so.1.0.2
+%{_libdir}/%{name}.so.1.1.1
 
 %files devel
 %{_includedir}/tracefs/tracefs.h
@@ -62,6 +62,9 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %{_libdir}/%{name}.so
 
 %changelog
+* Mon Apr 19 2021 Zamir SUN <sztsian@gmail.com> - 1.1.1-1
+- Update to 1.1.1
+
 * Wed Mar 24 2021 Jerome Marchand <jmarchan@redhat.com> - 1.0.2-2
 - Remove conflict for latest trace-cmd
 
