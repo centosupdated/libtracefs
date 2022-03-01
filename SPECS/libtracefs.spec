@@ -11,7 +11,7 @@
 
 Name: libtracefs
 Version: 1.0.2
-Release: 5%{?dist}
+Release: 7%{?dist}
 License: LGPLv2+ and GPLv2+
 Summary: Library for access kernel tracefs
 
@@ -23,6 +23,7 @@ URL: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/
 #Source0: libtracefs-%%{version}.tar.gz
 #Source0: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/libtracefs-%%{commit}.tar.gz
 Source0: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/libtracefs-%{version}.tar.gz
+Patch0:  libtracefs-1.0.2-harden-linking.patch
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pkgconfig(libtraceevent)
@@ -41,12 +42,16 @@ Development headers of %{name}
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 %set_build_flags
+export GCCLDFLAGS="-Wl,-z,now"
 %make_build prefix=%{_prefix} libdir=%{_libdir} all 
 
 %install
+%set_build_flags
+export GCCLDFLAGS="-Wl,-z,now"
 %make_install prefix=%{_prefix} libdir=%{_libdir}
 rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 
@@ -62,6 +67,14 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %{_libdir}/%{name}.so
 
 %changelog
+* Fri Jan 14 2022 Michael Petlan <mpetlan@redhat.com> - 1.0.2-7
+- Harden library linking; add the flags to install section too
+  Related: rhbz#2038853
+
+* Wed Jan 12 2022 Michael Petlan <mpetlan@redhat.com> - 1.0.2-6
+- Harden library linking
+  Related: rhbz#2038853
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.0.2-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
