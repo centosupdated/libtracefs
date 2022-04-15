@@ -10,7 +10,7 @@
 %global _lto_cflags %nil
 
 Name: libtracefs
-Version: 1.2.5
+Version: 1.3.1
 Release: 1%{?dist}
 License: LGPLv2+ and GPLv2+
 Summary: Library for access kernel tracefs
@@ -54,7 +54,7 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %license LICENSES/LGPL-2.1
 %license LICENSES/GPL-2.0
 %{_libdir}/%{name}.so.1
-%{_libdir}/%{name}.so.1.2.5
+%{_libdir}/%{name}.so.1.3.1
 
 %files devel
 %{_includedir}/tracefs/tracefs.h
@@ -62,6 +62,9 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %{_libdir}/%{name}.so
 
 %changelog
+* Wed Apr 13 2022 Zamir SUN <sztsian@gmail.com> - 1.3.1-1
+- Update to 1.3.1
+
 * Tue Feb 15 2022 Zamir SUN <sztsian@gmail.com> - 1.2.5-1
 - Update to 1.2.5
 
