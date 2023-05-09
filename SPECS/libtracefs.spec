@@ -10,8 +10,8 @@
 %global _lto_cflags %nil
 
 Name: libtracefs
-Version: 1.0.2
-Release: 7%{?dist}
+Version: 1.3.1
+Release: 1%{?dist}
 License: LGPLv2+ and GPLv2+
 Summary: Library for access kernel tracefs
 
@@ -59,7 +59,7 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %license LICENSES/LGPL-2.1
 %license LICENSES/GPL-2.0
 %{_libdir}/%{name}.so.1
-%{_libdir}/%{name}.so.1.0.2
+%{_libdir}/%{name}.so.1.3.1
 
 %files devel
 %{_includedir}/tracefs/tracefs.h
@@ -67,6 +67,10 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %{_libdir}/%{name}.so
 
 %changelog
+* Tue Aug 30 2022 Michael Petlan <mpetlan@redhat.com> - 1.3.1-1
+- Rebase to 1.3.1
+  Related: rhbz#2075215
+
 * Fri Jan 14 2022 Michael Petlan <mpetlan@redhat.com> - 1.0.2-7
 - Harden library linking; add the flags to install section too
   Related: rhbz#2038853
