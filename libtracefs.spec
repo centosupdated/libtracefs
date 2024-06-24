@@ -11,7 +11,7 @@
 
 Name: libtracefs
 Version: 1.8.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-2.0-only
 Summary: Library for access kernel tracefs
 
@@ -63,6 +63,9 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %{_libdir}/%{name}.so
 
 %changelog
+* Mon Jun 24 2024 Troy Dawson <tdawson@redhat.com> - 1.8.0-3
+- Bump release for June 2024 mass rebuild
+
 * Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
 
