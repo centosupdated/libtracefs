@@ -1,11 +1,27 @@
 Name: libtracefs
 Version: 1.8.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-2.0-only
 Summary: Library for access kernel tracefs
 
 URL: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/
 Source0: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/libtracefs-%{version}.tar.gz
+Patch0: libtracefs-Call-va_end-before-exiting-tracefs_hist_s.patch
+Patch1: libtracefs-Prevent-memory-leak-in-append_filer.patch
+Patch2: libtracefs-Prevent-a-memory-leak-in-update_fields.patch
+Patch3: libtracefs-Prevent-a-memory-leak-in-tracefs_synth_ad.patch
+Patch4: libtracefs-Prevent-memory-leak-in-tracefs_event_syst.patch
+Patch5: libtracefs-Don-t-leak-socket-file-descriptor-in-open.patch
+Patch6: libtracefs-Prevent-a-memory-leak-in-add_func_str.patch
+Patch7: libtracefs-Prevent-a-memory-leak-in-tracefs_system_e.patch
+Patch8: libtracefs-Prevent-a-memory-leak-in-open_cpu_files.patch
+Patch9: libtracefs-Prevent-memory-leak-in-tracefs_instance_c.patch
+Patch10: libtracefs-my_yyinput-should-return-0-when-no-data-c.patch
+Patch11: libtracefs-Prevent-memory-leak-in-tracefs_dynevent_g.patch
+Patch12: libtracefs-Close-dir-in-the-error-path-in-tracefs_sy.patch
+Patch13: libtracefs-Close-dir-in-the-error-path-in-tracefs_ev.patch
+Patch14: libtracefs-Initialize-val-in-build_filter.patch
+
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pkgconfig(libtraceevent) >= 1.8.0
@@ -23,7 +39,7 @@ Requires: %{name}%{_isa} = %{version}-%{release}
 Development headers of %{name}
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %set_build_flags
@@ -46,6 +62,9 @@ rm -rf %{buildroot}/%{_libdir}/libtracefs.a
 %{_libdir}/%{name}.so
 
 %changelog
+* Wed Jul 10 2024 Jerome Marchand <jmarchan@redhat.com> - 1.8.0-5
+- Fix SAST vulnerabilities (RHEL-40413)
+
 * Tue Jul 09 2024 Jerome Marchand <jmarchan@redhat.com> - 1.8.0-4
 - Build with LTO (RHEL-46715)
 
